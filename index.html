@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EndpointWatch | Local monitor</title><link href="/ui.css" rel="stylesheet">
+<header><strong>◈ &nbsp; EndpointWatch</strong><span>WINDOWS &nbsp; / &nbsp; 1.0</span><b id="mode">Training case</b></header>
+<main>
+<nav><h1>Endpoint activity</h1><button id="demo">Demo</button><button id="live">Start live</button><button id="export">Export JSON</button><button id="print">Print / PDF</button></nav>
+<p id="status" role="status"></p><div id="warnings"></div><div id="cards"></div>
+<div id="split">
+<section><nav><h2>Change timeline</h2><select id="level" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Info</option></select></nav>
+<div id="events"></div></section>
+<section id="detail"><h2>Evidence</h2><div id="evidence"></div></section></div>
+<section><nav><h2>Inventory</h2><select id="group" aria-label="Source"><option>Files</option><option>Processes</option><option>TCP</option><option>Startup</option></select><input id="query" type="search" aria-label="Search inventory" placeholder="Search name, PID or IP"></nav>
+<div id="rows"></div></section>
+<footer>Read-only · Local snapshots · 500 most recent changes · Monitoring runs only while live mode is active. Verify alerts before taking action.</footer></main>
+<script src="/ui.js"></script></html>

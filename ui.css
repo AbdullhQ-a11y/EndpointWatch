@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui;background:#edf1f5;color:#192c42}
+header,nav,.event{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#152a41;padding:16px 5%;color:white}strong{font-size:22px}header b{margin-left:auto;color:#8ce6cf}
+header span,small,footer,#status{font:13px/1.6 Consolas,monospace}header span{color:#b9c9dc}
+main{width:min(94%,1220px);margin:24px auto}h1,h2{margin:0 auto 0 0;letter-spacing:-.5px}h2{font-size:19px}
+button,input,select{font:inherit;border:1px solid #cdd7e2;background:white;border-radius:6px;padding:9px 14px;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button:focus,button.active{background:#e7f4f4;border-color:#247e79}#live{background:#066d67;color:white}
+#status,small,footer{color:#50667c}
+#cards,#split{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+#split{grid-template-columns:1.6fr 1fr}
+section,.card{background:white;padding:19px;border:1px solid #d5dfe7;border-radius:10px;min-width:0;margin-bottom:15px}
+.card{text-align:left;border-top:3px solid #218981}.card b{font-size:30px;display:block}
+#events,#rows{overflow:auto;max-height:420px;margin-top:14px}
+.event{width:100%;text-align:left;margin:5px 0;font-size:14px;padding:12px;overflow-wrap:anywhere}
+.event span{flex:1;min-width:140px}.event b{min-width:64px}
+.High{color:#b52c32}.Medium{color:#975407}.Info{color:#255f92}
+#detail{border-top:3px solid #445f99}#evidence{overflow-wrap:anywhere}
+code{display:block;font:13px/1.6 Consolas,monospace;background:#eff4f8;padding:8px;margin:4px 0 9px}
+#warnings:not(:empty){background:#fff1cd;color:#653805;padding:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:9px;border-bottom:1px solid #dee7ef;overflow-wrap:anywhere}td:last-child{font-family:Consolas,monospace}
+@media(max-width:800px){#cards{grid-template-columns:1fr 1fr}#split{display:block}header span{display:none}.event{gap:6px}}
+@page{size:A4;margin:12mm}
+@media print{nav button,select,input,footer{display:none}body,header{background:white;color:black}header b,header span{color:black}main{width:100%}#events,#rows{max-height:none;overflow:visible}section,.card,.event{padding:7px}tr,.event,#cards{break-inside:avoid}#split{display:block}body,td,code{font-size:10pt}}
