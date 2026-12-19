@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env
+*.json
+*.csv
+*.sqlite*
+WatchFolder/
+
