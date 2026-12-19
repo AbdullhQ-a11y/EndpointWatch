@@ -23,7 +23,8 @@ function evidence(e){
 }
 function timeline(){
   const box=$('events');box.replaceChildren();
-  const list=data.events.filter(e=>!$('level').value||e.severity===$('level').value);
+  const list=data.events.filter(e=>(!$('level').value||e.severity===$('level').value)&&
+    (!$('category').value||e.group===$('category').value));
   if(!list.length)box.append(make('p','No changes match. The first live scan sets a baseline.'));
   const current=list.find(e=>e.id===selected)||list[0];
   evidence(current);
@@ -70,7 +71,7 @@ async function start(local){
   const id=generation;
   $('live').textContent=live?'Pause':'Start live';
   $('mode').textContent=live?'Scanning locally':'Training case';
-  $('level').value=$('query').value='';$('group').value='Files';selected=null;
+  $('category').value=$('level').value=$('query').value='';$('group').value='Files';selected=null;
   async function scan(){
     try{
       const res=await fetch(local?'/scan':'/demo',local?{method:'POST',headers:{'X-EndpointWatch':'local'}}:{});
@@ -92,7 +93,7 @@ $('live').onclick=()=>{
   if(live){stop();$('mode').textContent='Paused';return;}
   start(true);
 };
-$('level').onchange=()=>{selected=null;if(data)timeline();};
+$('category').onchange=$('level').onchange=()=>{selected=null;if(data)timeline();};
 $('query').oninput=()=>{if(data)inventory();};
 $('group').onchange=()=>{$('query').value='';if(data)inventory();};
 $('export').onclick=()=>{

@@ -20,6 +20,8 @@ def files(folder):
             raise OSError('Folder exceeds 500 entries')
         try:
             info = path.lstat()
+            if stat.S_ISDIR(info.st_mode):
+                continue
             if (not stat.S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 1024
                     or info.st_size > min(remaining, 8 * 1024 * 1024)):
                 skipped += 1
